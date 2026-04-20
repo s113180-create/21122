@@ -1,0 +1,386 @@
+:root {
+    --neon-blue: #00f3ff;
+    --neon-pink: #ff00ff;
+    --neon-green: #39ff14;
+    --neon-yellow: #ffff00;
+    --dark-bg: #0b0e14;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', 'Microsoft JhengHei', Roboto, Helvetica, Arial, sans-serif;
+    user-select: none;
+}
+
+body {
+    background-color: var(--dark-bg);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    color: white;
+}
+
+#game-container {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    max-width: 1200px;
+    max-height: 800px;
+    border: 2px solid var(--neon-blue);
+    box-shadow: 0 0 20px rgba(0, 243, 255, 0.3);
+    overflow: hidden;
+    background: black;
+}
+
+canvas {
+    display: block;
+    background: radial-gradient(circle at center, #1a1a2e 0%, #0b0e14 100%);
+}
+
+#ui-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+
+.overlay {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    background: rgba(0, 0, 0, 0.85);
+    z-index: 100;
+    pointer-events: all;
+    backdrop-filter: blur(8px);
+    transition: opacity 0.5s ease;
+}
+
+.overlay.hidden {
+    opacity: 0;
+    pointer-events: none;
+}
+
+h1 {
+    font-size: clamp(3rem, 10vw, 5rem);
+    font-weight: 900;
+    letter-spacing: 0.5rem;
+    color: var(--neon-blue);
+    text-shadow: 0 0 10px var(--neon-blue), 0 0 20px var(--neon-blue);
+    margin-bottom: 1rem;
+    text-transform: uppercase;
+    text-align: center;
+}
+
+p {
+    font-size: 1.2rem;
+    margin-bottom: 2rem;
+    color: rgba(255, 255, 255, 0.8);
+    letter-spacing: 0.1rem;
+    text-align: center;
+}
+
+button {
+    background: transparent;
+    border: 2px solid var(--neon-pink);
+    color: var(--neon-pink);
+    padding: 1rem 3rem;
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-transform: uppercase;
+    box-shadow: 0 0 10px rgba(255, 0, 255, 0.3);
+    pointer-events: all;
+}
+
+button:hover {
+    background: var(--neon-pink);
+    color: white;
+    box-shadow: 0 0 30px var(--neon-pink);
+}
+
+#lang-toggle {
+    position: absolute;
+    top: 20px;
+    right: 20px;
+    z-index: 200;
+    padding: 0.5rem 1rem;
+    font-size: 0.9rem;
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    background: rgba(0, 243, 255, 0.1);
+    pointer-events: all;
+    box-shadow: 0 0 5px var(--neon-blue);
+}
+
+#lang-toggle:hover {
+    background: var(--neon-blue);
+    color: black;
+}
+
+#hud {
+    position: absolute;
+    top: 20px;
+    left: 20px;
+    right: 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    pointer-events: none;
+    z-index: 50;
+}
+
+.hud-item {
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--neon-green);
+    text-shadow: 0 0 5px var(--neon-green);
+}
+
+.health-container {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+#health-bar {
+    width: clamp(100px, 20vw, 200px);
+    height: 20px;
+    background: rgba(0, 0, 0, 0.5);
+    border: 1px solid var(--neon-green);
+}
+
+#health-fill {
+    width: 100%;
+    height: 100%;
+    background: var(--neon-green);
+    box-shadow: 0 0 15px var(--neon-green);
+    transition: width 0.3s ease;
+}
+
+@keyframes flicker {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.8; }
+}
+
+#start-screen h1 {
+    animation: flicker 3s infinite;
+}
+
+.instructions-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+    margin-bottom: 3rem;
+    width: 90%;
+    max-width: 600px;
+}
+
+.instr-box {
+    background: rgba(255, 255, 255, 0.05);
+    border: 1px solid rgba(0, 243, 255, 0.2);
+    padding: 1.5rem;
+    border-radius: 10px;
+}
+
+.instr-box h3 {
+    color: var(--neon-blue);
+    font-size: 1.2rem;
+    margin-bottom: 1rem;
+    text-align: center;
+    border-bottom: 1px solid rgba(0, 243, 255, 0.2);
+    padding-bottom: 0.5rem;
+}
+
+.instr-box ul {
+    list-style: none;
+}
+
+.instr-box li {
+    font-size: 0.9rem;
+    margin-bottom: 0.8rem;
+    display: flex;
+    justify-content: space-between;
+}
+
+.instr-box li span {
+    color: var(--neon-pink);
+    font-weight: bold;
+}
+
+.instr-box.full-width {
+    grid-column: 1 / -1;
+}
+
+.pu-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+    gap: 1rem;
+    width: 100%;
+}
+
+.pu-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    text-align: center;
+}
+
+.pu-item p {
+    font-size: 0.8rem;
+    margin: 0;
+}
+
+.hud-btn {
+    background: rgba(0, 243, 255, 0.1);
+    border: 1px solid var(--neon-blue);
+    color: var(--neon-blue);
+    padding: 5px 15px;
+    font-size: 1rem;
+    cursor: pointer;
+    pointer-events: all;
+    margin-left: 10px;
+    box-shadow: 0 0 5px var(--neon-blue);
+}
+
+.hud-btn:hover {
+    background: var(--neon-blue);
+    color: black;
+}
+
+#xp-container {
+    width: 150px;
+    height: 8px;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid var(--neon-blue);
+    margin-top: 5px;
+    border-radius: 4px;
+    overflow: hidden;
+}
+
+#xp-fill {
+    width: 0%;
+    height: 100%;
+    background: var(--neon-blue);
+    box-shadow: 0 0 10px var(--neon-blue);
+    transition: width 0.4s ease-out;
+}
+
+#upgrade-options {
+    display: flex;
+    gap: 2rem;
+    width: 95%;
+    max-width: 1000px;
+    margin-top: 2rem;
+}
+
+.upgrade-card {
+    flex: 1;
+    background: rgba(0, 0, 0, 0.6);
+    border: 2px solid var(--neon-blue);
+    padding: 2rem 1.5rem;
+    border-radius: 4px; /* More angular/tech feel */
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 1.5rem;
+    pointer-events: all;
+    position: relative;
+    overflow: hidden;
+    backdrop-filter: blur(10px);
+}
+
+/* Scanning line effect */
+.upgrade-card::after {
+    content: '';
+    position: absolute;
+    top: -100%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent, rgba(0, 243, 255, 0.1), transparent);
+    animation: scan 3s infinite linear;
+}
+
+@keyframes scan {
+    0% { top: -100%; }
+    100% { top: 100%; }
+}
+
+.upgrade-card:hover {
+    background: rgba(0, 243, 255, 0.1);
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 243, 255, 0.3), inset 0 0 15px rgba(0, 243, 255, 0.2);
+    border-color: white;
+}
+
+.upgrade-card h3 {
+    color: white;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px var(--neon-blue);
+}
+
+.upgrade-card p {
+    font-size: 0.9rem;
+    margin: 0;
+    line-height: 1.5;
+    color: rgba(255, 255, 255, 0.7);
+}
+
+.upgrade-card .icon-box {
+    width: 80px;
+    height: 80px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 2.5rem;
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 50%;
+    position: relative;
+}
+
+.upgrade-card .icon-box::before {
+    content: '';
+    position: absolute;
+    inset: -5px;
+    border: 2px solid;
+    border-color: inherit;
+    border-radius: 50%;
+    opacity: 0.3;
+    animation: pulse 2s infinite;
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); opacity: 0.3; }
+    50% { transform: scale(1.2); opacity: 0; }
+    100% { transform: scale(1); opacity: 0.3; }
+}
+
+/* Color Themes */
+.upgrade-card.attack { border-color: var(--neon-pink); }
+.upgrade-card.attack h3 { text-shadow: 0 0 10px var(--neon-pink); }
+.upgrade-card.attack .icon-box { border-color: var(--neon-pink); color: var(--neon-pink); }
+
+.upgrade-card.speed { border-color: var(--neon-yellow); }
+.upgrade-card.speed h3 { text-shadow: 0 0 10px var(--neon-yellow); }
+.upgrade-card.speed .icon-box { border-color: var(--neon-yellow); color: var(--neon-yellow); }
+
+.upgrade-card.defense { border-color: var(--neon-green); }
+.upgrade-card.defense h3 { text-shadow: 0 0 10px var(--neon-green); }
+.upgrade-card.defense .icon-box { border-color: var(--neon-green); color: var(--neon-green); }

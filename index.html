@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Neon Ace: Sky Combat</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="game-container">
+        <canvas id="gameCanvas"></canvas>
+        <button id="lang-toggle">EN / 中文</button>
+        <div id="ui-overlay">
+            <div id="start-screen" class="overlay">
+                <h1 data-t="title">NEON ACE</h1>
+                
+                <div class="instructions-grid">
+                    <div class="instr-box">
+                        <h3 data-t="controls_header">CONTROLS</h3>
+                        <ul>
+                            <li><span data-t="move_label">MOVE:</span> WASD / ARROWS</li>
+                            <li><span data-t="fire_label">FIRE:</span> SPACEBAR</li>
+                            <li><span data-t="pause_label">PAUSE:</span> P KEY / II</li>
+                        </ul>
+                    </div>
+                    <div class="instr-box">
+                        <h3 data-t="mechanics_header">MECHANICS</h3>
+                        <ul>
+                            <li data-t="mech_xp">Kill enemies to gain XP</li>
+                            <li data-t="mech_level">Level up to choose upgrades</li>
+                            <li data-t="mech_hp">Keep HP above zero</li>
+                        </ul>
+                    </div>
+                    <div class="instr-box full-width">
+                        <h3 data-t="pu_header">POWER-UPS</h3>
+                        <div class="pu-list">
+                            <div class="pu-item">
+                                <div class="pu-icon" style="border-color: var(--neon-green); color: var(--neon-green);">+</div>
+                                <p data-t="pu_repair">REPAIR +30 HP</p>
+                            </div>
+                            <div class="pu-item">
+                                <div class="pu-icon" style="border-color: var(--neon-yellow); color: var(--neon-yellow);">3</div>
+                                <p data-t="pu_triple">TRIPLE SHOT (10s)</p>
+                            </div>
+                            <div class="pu-item">
+                                <div class="pu-icon" style="border-color: var(--neon-blue); color: var(--neon-blue);">S</div>
+                                <p data-t="pu_shield">SHIELD (8s)</p>
+                            </div>
+                            <div class="pu-item">
+                                <div class="pu-icon" style="border-color: var(--neon-pink); color: var(--neon-pink);">⚡</div>
+                                <p data-t="pu_rapid">OVERCLOCK (8s)</p>
+                            </div>
+                            <div class="pu-item">
+                                <div class="pu-icon" style="border-color: var(--neon-blue); color: var(--neon-blue);">H</div>
+                                <p data-t="pu_homing">HOMING (10s)</p>
+                            </div>
+                            <div class="pu-item">
+                                <div class="pu-icon" style="border-color: var(--neon-yellow); color: var(--neon-yellow);">W</div>
+                                <p data-t="pu_wave">WAVE SHOT (10s)</p>
+                            </div>
+                            <div class="pu-item">
+                                <div class="pu-icon" style="border-color: var(--neon-red); color: var(--neon-red);">B</div>
+                                <p data-t="pu_bomb">SCREEN CLEAR</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-btn" data-t="launch_btn">LAUNCH MISSION</button>
+            </div>
+            <div id="game-over-screen" class="overlay hidden">
+                <h1 data-t="failed_header">MISSION FAILED</h1>
+                <p><span data-t="score_label">SCORE</span>: <span id="final-score">0</span></p>
+                <button id="restart-btn" data-t="restart_btn">REDEPLOY</button>
+            </div>
+            <div id="hud">
+                <div class="hud-item">
+                    <div class="score-row">
+                        <span data-t="score_label">SCORE</span>: <span id="score">0</span>
+                        <span style="margin-left: 20px;">LVL: <span id="level-val">1</span></span>
+                    </div>
+                    <div id="xp-container">
+                        <div id="xp-fill"></div>
+                    </div>
+                </div>
+                <div class="hud-item health-container">
+                    <span data-t="hp_label">HP</span>: <div id="health-bar"><div id="health-fill"></div></div>
+                    <button id="pause-btn" class="hud-btn">II</button>
+                </div>
+            </div>
+            <div id="pause-screen" class="overlay hidden">
+                <h1 data-t="paused_header">PAUSED</h1>
+                <button id="resume-btn" data-t="resume_btn">RESUME</button>
+            </div>
+            <div id="upgrade-screen" class="overlay hidden">
+                <h1 data-t="level_up_header">LEVEL UP!</h1>
+                <p data-t="choose_upgrade">CHOOSE AN ENHANCEMENT</p>
+                <div id="upgrade-options">
+                    <!-- Options will be injected by JS -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="game.js"></script>
+</body>
+</html>
